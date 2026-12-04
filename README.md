@@ -62,9 +62,9 @@ Open `http://localhost:5173`. Vite proxies `/api` to the backend. Axios sends th
 
 ## GitHub Pages preview
 
-The public [browser-only UI preview](https://kistagirirajkumar-oss.github.io/Global-Core-Banking/) is built and published by `.github/workflows/pages.yml`. The preview uses sample accounts and stores changes in the visitor's browser. It does not connect to MySQL or run the Spring Boot backend. Use the local run instructions above for the full application.
+The public [browser-only UI preview](https://kistagirirajkumar-oss.github.io/Global-Core-Banking/) is published from `docs/`. The preview uses sample accounts and stores changes in the visitor's browser. It does not connect to MySQL or run the Spring Boot backend. Use the local run instructions above for the full application.
 
-To publish with GitHub Pages, open **Settings → Pages** and select **GitHub Actions** as the deployment source. The workflow then rebuilds and deploys the React frontend whenever a commit is pushed to `main`.
+GitHub Pages publishes the contents of `docs/` from the `main` branch. To refresh the preview after changing the frontend, build it from `frontend/` with `VITE_BASE_PATH=/Global-Core-Banking/` and `VITE_DEMO_MODE=true`, then copy the generated `dist/` contents into `docs/` and push the changes. The full application still runs locally with Spring Boot and MySQL.
 
 ## First use and expected output
 
