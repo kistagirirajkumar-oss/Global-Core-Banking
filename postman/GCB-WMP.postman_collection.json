@@ -1,0 +1,15 @@
+{
+  "info": {"name":"GCB-WMP Local API","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable":[{"key":"baseUrl","value":"http://localhost:8080"},{"key":"csrf","value":""},{"key":"sourceAccountId","value":"1"},{"key":"destinationAccountNumber","value":"GCBDEMO00000000002"},{"key":"transferReference","value":""}],
+  "item":[
+    {"name":"1. Get CSRF token","request":{"method":"GET","url":"{{baseUrl}}/api/v1/csrf"},"event":[{"listen":"test","script":{"exec":["pm.collectionVariables.set('csrf', pm.response.text());"]}}]},
+    {"name":"2. Register customer","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"X-XSRF-TOKEN","value":"{{csrf}}"}],"body":{"mode":"raw","raw":"{\n  \"fullName\": \"Sample Customer\",\n  \"email\": \"sample.customer@example.test\",\n  \"mobileNumber\": \"+15551234567\",\n  \"password\": \"StrongPass123!\",\n  \"address\": \"12 Sample Street\",\n  \"dateOfBirth\": \"1990-05-20\"\n}"},"url":"{{baseUrl}}/api/v1/auth/register"}},
+    {"name":"3. Login customer","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"X-XSRF-TOKEN","value":"{{csrf}}"}],"body":{"mode":"raw","raw":"{\n  \"email\": \"sample.customer@example.test\",\n  \"password\": \"StrongPass123!\"\n}"},"url":"{{baseUrl}}/api/v1/auth/login"}},
+    {"name":"4. Open savings account","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"X-XSRF-TOKEN","value":"{{csrf}}"}],"body":{"mode":"raw","raw":"{\"type\":\"SAVINGS\"}"},"url":"{{baseUrl}}/api/v1/accounts"}},
+    {"name":"5. List my accounts","request":{"method":"GET","url":"{{baseUrl}}/api/v1/accounts"}},
+    {"name":"6. Transfer funds","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"X-XSRF-TOKEN","value":"{{csrf}}"},{"key":"Idempotency-Key","value":"postman-demo-transfer-001"}],"body":{"mode":"raw","raw":"{\n  \"sourceAccountId\": {{sourceAccountId}},\n  \"destinationAccountNumber\": \"{{destinationAccountNumber}}\",\n  \"amount\": 10.00,\n  \"description\": \"Local Postman test\"\n}"},"url":"{{baseUrl}}/api/v1/transfers"},"event":[{"listen":"test","script":{"exec":["if (pm.response.code === 201) pm.collectionVariables.set('transferReference', pm.response.json().referenceNumber);"]}}]},
+    {"name":"7. Customer dashboard","request":{"method":"GET","url":"{{baseUrl}}/api/v1/dashboard/customer"}},
+    {"name":"8. Transaction history","request":{"method":"GET","url":"{{baseUrl}}/api/v1/transactions"}},
+    {"name":"9. Banker dashboard (login as banker first)","request":{"method":"GET","url":"{{baseUrl}}/api/v1/dashboard/banker"}}
+  ]
+}

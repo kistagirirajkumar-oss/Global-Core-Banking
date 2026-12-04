@@ -1,0 +1,8 @@
+package com.tap.gcbwmp.service;
+import com.tap.gcbwmp.dto.ApiDtos.TransferView;import com.tap.gcbwmp.entity.BankTransaction;import com.tap.gcbwmp.exception.BankingException;import com.tap.gcbwmp.repository.TransactionRepository;import com.tap.gcbwmp.repository.UserRepository;import org.springframework.stereotype.Service;import org.springframework.transaction.annotation.Transactional;import java.util.List;
+@Service @Transactional(readOnly=true) public class TransactionService {
+ private final TransactionRepository txs;private final UserRepository users;public TransactionService(TransactionRepository t,UserRepository u){txs=t;users=u;}
+ public List<TransferView> list(String email,boolean banker,boolean recent){List<BankTransaction> rows;if(banker)rows=txs.findTop100ByOrderByCreatedAtDesc();else{Long id=userId(email);rows=recent?txs.findTop10BySourceAccountCustomerIdOrDestinationAccountCustomerIdOrderByCreatedAtDesc(id,id):txs.findTop100BySourceAccountCustomerIdOrDestinationAccountCustomerIdOrderByCreatedAtDesc(id,id);}return rows.stream().map(TransferView::from).toList();}
+ public TransferView get(Long id,String email,boolean banker){BankTransaction t=txs.findById(id).orElseThrow(()->BankingException.notFound("Transaction not found"));if(!banker&&!t.getSourceAccount().getCustomer().getEmail().equalsIgnoreCase(email)&&!t.getDestinationAccount().getCustomer().getEmail().equalsIgnoreCase(email))throw BankingException.forbidden("Transaction does not belong to you");return TransferView.from(t);}
+ private Long userId(String email){return users.findByEmailIgnoreCase(email).orElseThrow(()->BankingException.notFound("Customer not found")).getId();}
+}
