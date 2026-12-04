@@ -60,6 +60,12 @@ npm run dev
 
 Open `http://localhost:5173`. Vite proxies `/api` to the backend. Axios sends the secure-session cookie with credentials.
 
+## GitHub Pages preview
+
+The public [browser-only UI preview](https://kistagirirajkumar-oss.github.io/Global-Core-Banking/) is built and published by `.github/workflows/pages.yml`. The preview uses sample accounts and stores changes in the visitor's browser. It does not connect to MySQL or run the Spring Boot backend. Use the local run instructions above for the full application.
+
+To publish with GitHub Pages, open **Settings → Pages** and select **GitHub Actions** as the deployment source. The workflow then rebuilds and deploys the React frontend whenever a commit is pushed to `main`.
+
 ## First use and expected output
 
 Register a customer, sign in, create an account, and transfer funds to another active account. Newly opened accounts have a zero balance. Enable the optional demo seeder for two local accounts with test balances to try a transfer immediately. On successful transfer, both balances change in one database transaction and a reference appears in transaction history. Failed validations leave balances unchanged.

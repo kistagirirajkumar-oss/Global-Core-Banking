@@ -151,6 +151,12 @@ td small { color: rgba(23,50,77,.5); }
 .auth-footer { border-color: var(--line); }
 .auth-footer a, .auth-mobile-brand { color: var(--jade); }
 .legal { color: rgba(23,50,77,.46); }
+.demo-preview-banner, .showcase-credentials { display: grid; gap: 5px; border: 1px solid rgba(214,154,54,.48); border-left: 4px solid var(--sand); border-radius: 12px; background: rgba(214,154,54,.12); color: var(--forest); }
+.demo-preview-banner { margin: 0 0 22px; padding: 13px 16px; }
+.demo-preview-banner strong, .showcase-credentials strong { font-size: 12px; }
+.demo-preview-banner span, .showcase-credentials span, .showcase-credentials small { color: rgba(23,50,77,.72); font-size: 11px; line-height: 1.55; }
+.showcase-credentials { margin: 0 0 22px; padding: 14px 16px; }
+.showcase-credentials small { margin-top: 3px; }
 
 @media (min-width: 1500px) {
   .page-wrap { padding-top: 50px; }
